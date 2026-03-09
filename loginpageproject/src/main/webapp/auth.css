@@ -1,0 +1,218 @@
+/* Base Styling */
+:root {
+    --primary: #6d28d9;
+    --primary-light: #8b5cf6;
+    --secondary: #10b981;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --gray: #64748b;
+    --error: #ef4444;
+    --success: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0f172a;
+    /* Deep dark background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    position: relative;
+    color: var(--light);
+}
+
+/* Background Blobs for Glassmorphism Effect */
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.6;
+    animation: drift 10s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary);
+    top: -10%;
+    left: -10%;
+    border-radius: 50%;
+}
+
+.blob-2 {
+    width: 300px;
+    height: 300px;
+    background: #db2777;
+    /* Pink */
+    bottom: -10%;
+    right: -5%;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 250px;
+    height: 250px;
+    background: var(--secondary);
+    top: 40%;
+    left: 40%;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation-duration: 15s;
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(50px, 50px) scale(1.1);
+    }
+}
+
+/* Main Container (Glassmorphism) - Simplified for Single Form */
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    width: 450px;
+    max-width: 90%;
+    padding: 50px 40px;
+}
+
+/* Forms */
+form {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    background: linear-gradient(to right, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-bottom: 35px;
+}
+
+.input-group {
+    width: 100%;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 18px;
+    border-radius: 10px;
+    width: 100%;
+    color: var(--light);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    transition: all 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+.forgot-password {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin: 5px 0 25px;
+    align-self: flex-end;
+    transition: 0.3s;
+}
+
+.forgot-password:hover {
+    color: var(--primary-light);
+}
+
+.btn {
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 40px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(109, 40, 217, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(109, 40, 217, 0.6);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Link Between Pages */
+.switch-page {
+    margin-top: 30px;
+    font-size: 0.95rem;
+    color: #94a3b8;
+}
+
+.switch-page a {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.switch-page a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Validation Highlights */
+input:invalid:not(:placeholder-shown) {
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: rgba(16, 185, 129, 0.5);
+}

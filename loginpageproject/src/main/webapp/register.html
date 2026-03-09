@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <!-- Animated Background Shapes -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container">
+        <form action="registrationServlet" method="post">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join us to start your journey</p>
+
+            <div class="input-group">
+                <input type="text" name="name" placeholder="Full Name" required minlength="3">
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required minlength="8"
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters">
+            </div>
+
+            <button type="submit" class="btn"><a href="login.html" style="text-decoration:none;">Sign Up</a></button>
+
+            <p class="switch-page">Already have an account? <a href="login.html">Sign In</a></p>
+        </form>
+    </div>
+
+</body>
+
+</html>
